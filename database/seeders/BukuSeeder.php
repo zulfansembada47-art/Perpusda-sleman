@@ -12,23 +12,52 @@ class BukuSeeder extends Seeder
      */
     public function run(): void
     {
-        $cerita = Genre::create([
+        $cerita = Genre::firstOrCreate([
             'name' => 'Cerita',
         ]);
-        /** @var array<int, array{judul: string, harga: int, deskripsi: string}> $books */
+        $sejarah = Genre::firstOrCreate([
+            'name' => 'Sejarah',
+        ]);
+        $filsafat = Genre::firstOrCreate([
+            'name' => 'Filsafat',
+        ]);
+        $sains = Genre::firstOrCreate([
+            'name' => 'Sains',
+        ]);
+        /** @var array<int, array{judul: string, harga: int, deskripsi: string}> $ceritaBukus */
         $ceritaBukus = [
 
+            ['judul' => 'Laskar Pelangi', 'harga' => 95000, 'deskripsi' => 'Sepuluh anak dari Belitung bersekolah di sekolah sederhana dan berjuang meraih mimpi bersama guru-guru yang penuh dedikasi.'],
+            ['judul' => 'Bumi Manusia', 'harga' => 125000, 'deskripsi' => 'Minke, pribumi terpelajar di masa kolonial, jatuh cinta pada Annelies dan menghadapi ketidakadilan hukum serta diskriminasi.'],
             ['judul' => 'Sang Alkemis', 'harga' => 69000, 'deskripsi' => 'Santiago, seorang penggembala dari Andalusia, mengikuti mimpinya mencari harta karun di Mesir.'],
             ['judul' => 'Harry Potter dan Batu Bertuah', 'harga' => 150000, 'deskripsi' => 'Harry mengetahui bahwa dirinya penyihir dan memulai pendidikan di Hogwarts, tempat ia menemukan rahasia tentang Batu Bertuah.'],
             ['judul' => 'The Hobbit', 'harga' => 135000, 'deskripsi' => 'Bilbo Baggins bergabung dengan Thorin dan para kurcaci dalam perjalanan untuk merebut kembali Erebor dari naga Smaug.'],
             ['judul' => 'Pride and Prejudice', 'harga' => 89000, 'deskripsi' => 'Elizabeth Bennet dan Mr. Darcy menghadapi prasangka, harga diri, serta tuntutan sosial dalam kisah karya Jane Austen.'],
             ['judul' => 'To Kill a Mockingbird', 'harga' => 129000, 'deskripsi' => 'Scout Finch menyaksikan ayahnya membela Tom Robinson dalam perkara rasial di kota kecil Alabama pada era Depresi.'],
-            ['judul' => '1984', 'harga' => 75000, 'deskripsi' => 'Winston Smith hidup di bawah pengawasan Partai totaliter dan mulai mempertanyakan kebenaran yang ditetapkan negara.'],
-            ['judul' => 'Animal Farm', 'harga' => 69000, 'deskripsi' => 'Hewan-hewan menggulingkan pemilik peternakan, tetapi kepemimpinan babi kemudian menciptakan penindasan baru.'],
-            ['judul' => 'The Great Gatsby', 'harga' => 69000, 'deskripsi' => 'Nick Carraway menyaksikan Jay Gatsby mengejar kembali Daisy di tengah kekayaan dan kehidupan sosial Amerika tahun 1920-an.'],
-            ['judul' => 'The Kite Runner', 'harga' => 119000, 'deskripsi' => 'Persahabatan dan pengkhianatan Amir terhadap Hassan di Afghanistan membentuk pencarian penebusan bertahun-tahun kemudian.'],
-            ['judul' => 'A Thousand Splendid Suns', 'harga' => 139000, 'deskripsi' => 'Kehidupan Mariam dan Laila bertaut di tengah pergolakan politik dan perang yang berlangsung selama beberapa dekade di Afghanistan.'],
-            ['judul' => 'The Book Thief', 'harga' => 149000, 'deskripsi' => 'Liesel mencuri dan membaca buku di Jerman Nazi, sementara keluarga asuhnya menyembunyikan seorang pria Yahudi.'],
+
+        ];
+        $sejarahBukus = [
+
+            ['judul' => 'Sapiens: Riwayat Singkat Umat Manusia', 'harga' => 138000, 'deskripsi' => 'Yuval Noah Harari menelusuri perjalanan manusia dari pemburu-pengumpul hingga revolusi pertanian, ilmiah, dan industri.'],
+            ['judul' => 'Guns, Germs, and Steel', 'harga' => 145000, 'deskripsi' => 'Jared Diamond menjelaskan bagaimana geografi, tanaman, dan hewan domestik membentuk perbedaan perkembangan peradaban dunia.'],
+            ['judul' => 'Sejarah Indonesia Modern 1200-2008', 'harga' => 185000, 'deskripsi' => 'M.C. Ricklefs memaparkan sejarah Indonesia dari masuknya Islam, masa kolonial, kemerdekaan, hingga era reformasi.'],
+            ['judul' => 'Sejarah Dunia yang Disembunyikan', 'harga' => 110000, 'deskripsi' => 'Jonathan Black mengulas sisi lain sejarah dunia lewat tradisi esoteris, mitos, dan kepercayaan kuno.'],
+
+        ];
+        $filsafatBukus = [
+
+            ['judul' => 'Filosofi Teras', 'harga' => 98000, 'deskripsi' => 'Henry Manampiring memperkenalkan Stoisisme sebagai pegangan menghadapi emosi negatif dan hidup lebih tenang.'],
+            ['judul' => 'Dunia Sophie', 'harga' => 119000, 'deskripsi' => 'Novel Jostein Gaarder tentang Sophie yang belajar sejarah filsafat Barat dari Yunani kuno hingga abad modern.'],
+            ['judul' => 'Meditations', 'harga' => 79000, 'deskripsi' => 'Catatan pribadi Kaisar Marcus Aurelius tentang disiplin diri, kebajikan, dan cara menerima hal di luar kendali.'],
+            ['judul' => 'The Republic', 'harga' => 95000, 'deskripsi' => 'Plato membahas keadilan, negara ideal, dan peran filsuf dalam memimpin melalui dialog Sokrates.'],
+
+        ];
+        $sainsBukus = [
+
+            ['judul' => 'A Brief History of Time', 'harga' => 99000, 'deskripsi' => 'Stephen Hawking menjelaskan asal-usul alam semesta, lubang hitam, dan hakikat waktu dengan bahasa yang mudah dipahami.'],
+            ['judul' => 'Cosmos', 'harga' => 125000, 'deskripsi' => 'Carl Sagan mengajak pembaca menjelajahi sejarah alam semesta, bintang, dan tempat manusia di dalamnya.'],
+            ['judul' => 'The Selfish Gene', 'harga' => 115000, 'deskripsi' => 'Richard Dawkins memandang evolusi dari sudut gen dan memperkenalkan konsep meme.'],
+            ['judul' => 'Astrophysics for People in a Hurry', 'harga' => 89000, 'deskripsi' => 'Neil deGrasse Tyson merangkum konsep utama astrofisika, dari Big Bang hingga materi gelap, dalam bab-bab singkat.'],
 
         ];
 
@@ -42,5 +71,36 @@ class BukuSeeder extends Seeder
             );
         }
 
+        foreach ($sejarahBukus as $buku) {
+            $sejarah->bukus()->updateOrCreate(
+                ['judul' => $buku['judul']],
+                [
+                    'harga' => $buku['harga'],
+                    'deskripsi' => $buku['deskripsi'],
+                ],
+            );
+        }
+
+
+
+        foreach ($filsafatBukus as $buku) {
+            $filsafat->bukus()->updateOrCreate(
+                ['judul' => $buku['judul']],
+                [
+                    'harga' => $buku['harga'],
+                    'deskripsi' => $buku['deskripsi'],
+                ],
+            );
+        }
+
+        foreach ($sainsBukus as $buku) {
+            $sains->bukus()->updateOrCreate(
+                ['judul' => $buku['judul']],
+                [
+                    'harga' => $buku['harga'],
+                    'deskripsi' => $buku['deskripsi'],
+                ],
+            );
+        }
     }
 }

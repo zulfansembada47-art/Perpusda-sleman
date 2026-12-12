@@ -63,7 +63,7 @@
                     </div>
                 @endif
 
-                <form action="{{ route('buku.update', $buku->id) }}" method="POST" class="space-y-6"
+                <form action="{{ route('buku.update', $buku->id) }}" method="POST" enctype="multipart/form-data" class="space-y-6"
                     aria-labelledby="edit-buku-form-heading">
                     @csrf
                     @method('PUT')
@@ -117,6 +117,58 @@
                         @enderror
                     </div>
                     
+
+                    <div class="space-y-2">
+                        <label for="genre_id" class="block text-sm font-medium text-slate-700">
+                            Genre <span aria-hidden="true" class="text-red-600">*</span>
+                        </label>
+                        <select id="genre_id" name="genre_id" required
+                            @error('genre_id') aria-invalid="true" @enderror
+                            class="min-h-12 w-full rounded-lg border bg-white px-3.5 py-3 text-base text-slate-900 outline-none transition focus:ring-4 focus:ring-sky-500/10 sm:text-sm {{ $errors->has('genre_id') ? 'border-red-500 focus:border-red-600' : 'border-slate-300 hover:border-slate-400 focus:border-sky-500' }}">
+                            <option value="">-- Pilih Genre --</option>
+                            @foreach ($genreList as $genre)
+                                <option value="{{ $genre->id }}" @selected(old('genre_id', $buku->genre_id) == $genre->id)>
+                                    {{ $genre->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('genre_id')
+                            <p role="alert" class="text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="space-y-3">
+                        <span class="block text-sm font-medium text-slate-700">Cover Saat Ini</span>
+                        @if ($buku->cover_url)
+                            <div class="flex flex-wrap items-end gap-4">
+                                <img src="{{ $buku->cover_url }}" alt="Cover buku {{ $buku->judul }}"
+                                    class="h-40 w-auto max-w-full rounded-lg border border-slate-200 object-cover shadow-sm">
+                                <a href="{{ route('buku.cover.download', $buku->id) }}"
+                                    class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                                    Unduh Cover
+                                </a>
+                            </div>
+                        @else
+                            <p class="rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-500">
+                                Buku ini belum memiliki cover.
+                            </p>
+                        @endif
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="gambar_cover" class="block text-sm font-medium text-slate-700">
+                            {{ $buku->cover_url ? 'Ganti Cover (opsional)' : 'Unggah Cover (opsional)' }}
+                        </label>
+                        <input type="file" id="gambar_cover" name="gambar_cover"
+                            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                            aria-describedby="gambar-cover-help @error('gambar_cover') gambar-cover-error @enderror"
+                            @error('gambar_cover') aria-invalid="true" @enderror
+                            class="w-full rounded-lg border bg-white px-3.5 py-3 text-sm text-slate-700 {{ $errors->has('gambar_cover') ? 'border-red-500' : 'border-slate-300' }}">
+                        <p id="gambar-cover-help" class="text-xs text-slate-500">Kosongkan jika tidak ingin mengganti cover. Format JPG, JPEG, PNG, atau WebP, maksimal 2 MB.</p>
+                        @error('gambar_cover')
+                            <p id="gambar-cover-error" role="alert" class="text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
 
                     <div
                         class="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-end">

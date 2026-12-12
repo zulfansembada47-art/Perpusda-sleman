@@ -114,7 +114,7 @@
                         <option value="">-- Pilih Genre --</option>
                         @foreach ($genreList as $genre)
                             <option value="{{ $genre->id }}" @selected(old('genre_id') == $genre->id)>
-                                {{ $genre->nama }}
+                                {{ $genre->name }}
                             </option>
                         @endforeach
                     </select>
@@ -124,12 +124,17 @@
                     </div>
 
                     <div class="space-y-2">
-                        <label for="gambar_cover" class="block text-sm font-medium text-slate-700">Gambar Cover</label>
-                        <input type="file" id="gambar_cover" name="gambar_cover" accept=".jpg,.jpeg,.png"
-                            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-700">
-                        <p class="text-xs text-slate-500">Format JPG atau PNG, maksimal 2 MB.</p>
+                        <label for="gambar_cover" class="block text-sm font-medium text-slate-700">
+                            Gambar Cover <span aria-hidden="true" class="text-red-600">*</span>
+                        </label>
+                        <input type="file" id="gambar_cover" name="gambar_cover" required
+                            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                            aria-describedby="gambar-cover-help @error('gambar_cover') gambar-cover-error @enderror"
+                            @error('gambar_cover') aria-invalid="true" @enderror
+                            class="w-full rounded-lg border bg-white px-3.5 py-3 text-sm text-slate-700 {{ $errors->has('gambar_cover') ? 'border-red-500' : 'border-slate-300' }}">
+                        <p id="gambar-cover-help" class="text-xs text-slate-500">Format JPG, JPEG, PNG, atau WebP, maksimal 2 MB.</p>
                         @error('gambar_cover')
-                            <p role="alert" class="text-sm text-red-600">{{ $message }}</p>
+                            <p id="gambar-cover-error" role="alert" class="text-sm text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
 

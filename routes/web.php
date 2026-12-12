@@ -38,6 +38,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/buku', [BukuController::class, 'index'])->name('buku');
     Route::get('/buku/create', [BukuController::class, 'create'])->name('buku.create');
     Route::post('/buku', [BukuController::class, 'store'])->name('buku.store');
+    Route::get('/buku/{buku}/cover/download', [BukuController::class, 'downloadCover'])->name('buku.cover.download');
     Route::get('/buku/{buku}', [BukuController::class, 'show']);
     Route::get('/buku/{buku}/edit', [BukuController::class, 'edit'])->name('buku.edit');
     Route::put('/buku/{buku}', [BukuController::class, 'update'])->name('buku.update');
