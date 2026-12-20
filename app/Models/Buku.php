@@ -14,13 +14,12 @@ class Buku extends Model
         return $this->belongsTo(Genre::class);
     }
 
-    /**
-     * URL publik cover, atau null jika buku belum memiliki cover.
-     */
     protected function coverUrl(): Attribute
     {
         return Attribute::get(
             fn () => filled($this->gambar_cover) ? asset('storage/'.$this->gambar_cover) : null
         );
     }
+
+    
 }
