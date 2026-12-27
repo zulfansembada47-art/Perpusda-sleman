@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\UserProfile;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -13,16 +14,16 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        $user = User::create([
+        $user = User::factory([
             'name' => "Zulfan",
             'email' => "zulfan@gmail.com",
             'password' => 'password'
         ]);
 
-        $user->userProfile()->create([
-            'bio' => 'Contoh',
+         UserProfile::factory()->for($user)->create([
+            'bio' => 'Ini adalah bio',
             'country' => 'Indonesia',
-            'birth_date' => '2007-03-24 ',
+            'birth_date' => '2004-09-10',
         ]);
     }
 }

@@ -12,15 +12,18 @@ class GenreSeeder extends Seeder
      */
     public function run(): void
     {
-        $namaGenreList = [
-            'Cerita',
-            'Sejarah',
-            'Filsafat',
-            'Sains',
-        ];
-
-        foreach ($namaGenreList as $namaGenre) {
-            Genre::firstOrCreate(['name' => $namaGenre]);
-        }
+        Genre::factory()
+            ->count(8)
+            ->sequence(
+                ['name' => 'Fiksi'],
+                ['name' => 'Fantasi'],
+                ['name' => 'Romansa'],
+                ['name' => 'Horor'],
+                ['name' => 'Petualangan'],
+                ['name' => 'Sejarah'],
+                ['name' => 'Filsafat'],
+                ['name' => 'Sains'],
+            )
+            ->create();
     }
 }
